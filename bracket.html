@@ -1,0 +1,108 @@
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Rocket League Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root { --bg1:#0e0b1f; --bg2:#0b1120; }
+      html, body { height: 100%; }
+      body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; }
+      .grad { background: radial-gradient(1200px 600px at 10% 0%, rgba(255,0,128,.12), transparent 50%), 
+                         radial-gradient(1000px 800px at 90% 10%, rgba(56,189,248,.12), transparent 55%),
+                         linear-gradient(180deg, var(--bg1), var(--bg2)); }
+      .card { backdrop-filter: blur(6px); background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08) }
+      img.logo { max-height: 56px; object-fit: contain; }
+    </style>
+  </head>
+
+  <body class="grad text-white min-h-screen">
+    <header class="sticky top-0 z-10">
+      <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+        <a href="index.html" class="font-extrabold text-xl tracking-tight">🚀 Rocket League Hub</a>
+        <nav class="flex gap-4 text-sm">
+          <a class="hover:opacity-80" href="index.html">Accueil</a>
+          <a class="hover:opacity-80" href="teams.html">Équipes</a>
+          <a class="hover:opacity-80" href="bracket.html">Bracket</a>
+        </nav>
+      </div>
+      <div class="h-px w-full bg-gradient-to-r from-pink-500/40 via-fuchsia-400/40 to-sky-400/40"></div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-6">
+      <section class="py-10 md:py-14">
+        <h1 class="text-3xl md:text-5xl font-extrabold">Bracket Rocket League</h1>
+        <p class="mt-2 text-white/70">Glissez-déposez les équipes pour remplir le tableau.</p>
+      </section>
+
+      <section class="grid md:grid-cols-2 gap-8 pb-16">
+        <div class="card rounded-3xl p-6">
+          <h2 class="font-bold mb-4">Quarts</h2>
+          <div id="qf" class="grid grid-cols-1 gap-3"></div>
+        </div>
+        <div class="card rounded-3xl p-6">
+          <h2 class="font-bold mb-4">Demi-finales & Finale</h2>
+          <div id="sf" class="grid grid-cols-1 gap-3 mb-6"></div>
+          <div id="f" class="grid grid-cols-1 gap-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="match">
+      <div class="rounded-xl bg-white/5 p-3 border border-white/10">
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+          <div class="team dropzone rounded-lg p-2 bg-black/20 min-h-[52px]"></div>
+          <div class="text-center text-xs text-white/50">vs</div>
+          <div class="team dropzone rounded-lg p-2 bg-black/20 min-h-[52px]"></div>
+        </div>
+      </div>
+    </template>
+
+    <script>
+      const rounds = { qf:4, sf:2, f:1 };
+      const teams = ["Gentle Mates","Team Vitality","Karmine Corp","Team BDS","FURIA","Dignitas","FUT Esports","Team Falcons"];
+
+      function createMatch(containerId, count){
+        const c = document.getElementById(containerId);
+        const tpl = document.getElementById('match').innerHTML;
+        for(let i=0;i<count;i++){ const w = document.createElement('div'); w.innerHTML = tpl; c.appendChild(w.firstElementChild); }
+      }
+
+      function createDraggables(){
+        const pool = document.createElement('div');
+        pool.className = 'flex flex-wrap gap-2 mb-6';
+        teams.forEach(n => {
+          const chip = document.createElement('div');
+          chip.draggable = true;
+          chip.className = 'px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-400/30 text-xs cursor-grab';
+          chip.textContent = n;
+          chip.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', n); });
+          document.querySelector('#qf').before(pool);
+          pool.appendChild(chip);
+        });
+
+        // enable drop
+        document.querySelectorAll('.dropzone').forEach(zone => {
+          zone.addEventListener('dragover', e => e.preventDefault());
+          zone.addEventListener('drop', e => { e.preventDefault(); zone.textContent = e.dataTransfer.getData('text/plain'); });
+        });
+      }
+
+      createMatch('qf', rounds.qf);
+      createMatch('sf', rounds.sf);
+      createMatch('f', rounds.f);
+      createDraggables();
+    </script>
+
+    <footer class="mt-24">
+      <div class="mx-auto max-w-7xl px-6 py-10 text-xs/6 text-white/60">
+        <p>Logos et marques © de leurs propriétaires respectifs. Ce site est un fan project non officiel.</p>
+      </div>
+    </footer>
+  </body>
+</html>

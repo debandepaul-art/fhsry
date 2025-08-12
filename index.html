@@ -1,0 +1,91 @@
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Rocket League Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root { --bg1:#0e0b1f; --bg2:#0b1120; }
+      html, body { height: 100%; }
+      body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; }
+      .grad { background: radial-gradient(1200px 600px at 10% 0%, rgba(255,0,128,.12), transparent 50%), 
+                         radial-gradient(1000px 800px at 90% 10%, rgba(56,189,248,.12), transparent 55%),
+                         linear-gradient(180deg, var(--bg1), var(--bg2)); }
+      .card { backdrop-filter: blur(6px); background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08) }
+      img.logo { max-height: 56px; object-fit: contain; }
+    </style>
+  </head>
+
+  <body class="grad text-white min-h-screen">
+    <header class="sticky top-0 z-10">
+      <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+        <a href="index.html" class="font-extrabold text-xl tracking-tight">🚀 Rocket League Hub</a>
+        <nav class="flex gap-4 text-sm">
+          <a class="hover:opacity-80" href="index.html">Accueil</a>
+          <a class="hover:opacity-80" href="teams.html">Équipes</a>
+          <a class="hover:opacity-80" href="bracket.html">Bracket</a>
+        </nav>
+      </div>
+      <div class="h-px w-full bg-gradient-to-r from-pink-500/40 via-fuchsia-400/40 to-sky-400/40"></div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-6">
+      <section class="py-16 md:py-24">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">
+              Tout le monde sur le terrain.
+            </h1>
+            <p class="mt-5 text-white/80 max-w-prose">
+              Un hub simple et élégant pour suivre les équipes Rocket League — logos officiels, bios et un bracket prêt pour vos tournois.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="teams.html" class="px-5 py-3 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-semibold">Voir les équipes</a>
+              <a href="bracket.html" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold">Ouvrir le bracket</a>
+            </div>
+          </div>
+          <div class="card rounded-3xl p-6">
+            <div class="aspect-[16/10] rounded-2xl bg-white/5 flex items-center justify-center">
+              <div class="text-center">
+                <div class="text-7xl">💠</div>
+                <p class="mt-2 text-sm text-white/70">Page d'accueil avec gradient rose/bleu</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-16">
+        <h2 class="text-xl font-bold mb-4">Aperçu des équipes</h2>
+        <div id="team-preview" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+      </section>
+    </main>
+
+    <script>
+      async function loadPreview(){
+        const res = await fetch('data/teams.json');
+        const teams = await res.json();
+        const grid = document.getElementById('team-preview');
+        teams.slice(0,12).forEach(t => {
+          const a = document.createElement('a');
+          a.href = 'teams.html#' + encodeURIComponent(t.slug);
+          a.className = 'card rounded-2xl px-3 py-4 flex items-center gap-2 hover:bg-white/10 transition';
+          a.innerHTML = `<img class="logo" src="${t.logo}" alt="${t.name} logo"/><span class="text-sm">${t.name}</span>`;
+          grid.appendChild(a);
+        });
+      }
+      loadPreview();
+    </script>
+
+    <footer class="mt-24">
+      <div class="mx-auto max-w-7xl px-6 py-10 text-xs/6 text-white/60">
+        <p>Logos et marques © de leurs propriétaires respectifs. Ce site est un fan project non officiel.</p>
+      </div>
+    </footer>
+  </body>
+</html>

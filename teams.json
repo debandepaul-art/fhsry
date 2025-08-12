@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "gentle-mates",
+    "name": "Gentle Mates",
+    "country": "France",
+    "founded": "2022",
+    "website": "https://www.gentlemates.com/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Gentle_Mates.jpg",
+    "bio": "Structure française cofondée par Squeezie, Gotaga et Brawks, présente sur Rocket League et d'autres scènes. Réputée pour sa fanbase massive.",
+    "source": "https://commons.wikimedia.org/wiki/File:Gentle_Mates.jpg"
+  },
+  {
+    "slug": "team-vitality",
+    "name": "Team Vitality",
+    "country": "France",
+    "founded": "2013",
+    "website": "https://vitality.gg/",
+    "logo": "https://upload.wikimedia.org/wikipedia/fr/7/7f/Team_Vitality_Logo.svg",
+    "bio": "Club français majeur fondé en 2013, champion dans de nombreuses disciplines (LoL, CS2, Rocket League).",
+    "source": "https://fr.wikipedia.org/wiki/Fichier:Team_Vitality_Logo.svg"
+  },
+  {
+    "slug": "karmine-corp",
+    "name": "Karmine Corp",
+    "country": "France",
+    "founded": "2020",
+    "website": "https://www.karminecorp.fr/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Karmine_Corp_logo.svg",
+    "bio": "Organisation française fondée par Kameto, Kotei et Prime, triple championne d'Europe (EMEA Masters) et très populaire.",
+    "source": "https://commons.wikimedia.org/wiki/File:Karmine_Corp_logo.svg"
+  },
+  {
+    "slug": "team-bds",
+    "name": "Team BDS",
+    "country": "Suisse",
+    "founded": "2019",
+    "website": "https://teambds.gg/",
+    "logo": "https://teambds.gg/wp-content/uploads/2023/02/cropped-bds-favicon-192x192.png",
+    "bio": "Organisation suisse, double championne du monde Rocket League (2022, 2024). Active sur LoL (LEC) et d'autres jeux.",
+    "source": "https://fr.wikipedia.org/wiki/Team_BDS"
+  },
+  {
+    "slug": "furia",
+    "name": "FURIA",
+    "country": "Brésil",
+    "founded": "2017",
+    "website": "https://www.furia.gg/",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/4/4b/FURIA_Esports_logo.svg",
+    "bio": "Organisation brésilienne présente sur CS, LoL, Valorant et Rocket League, connue pour son style agressif.",
+    "source": "https://en.wikipedia.org/wiki/Furia_Esports"
+  },
+  {
+    "slug": "dignitas",
+    "name": "Dignitas",
+    "country": "États‑Unis",
+    "founded": "2003",
+    "website": "https://dignitas.gg/",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/1/12/Dignitas_logo_2021.svg",
+    "bio": "Organisation historique fondée en 2003, active sur LoL, Rocket League, Valorant et plus.",
+    "source": "https://en.wikipedia.org/wiki/Dignitas_(esports)"
+  },
+  {
+    "slug": "fut-esports",
+    "name": "FUT Esports",
+    "country": "Turquie",
+    "founded": "2017",
+    "website": "https://futesports.gg/",
+    "logo": "https://tr.wikipedia.org/wiki/Dosya:FUT_Esports_logo.png",
+    "bio": "Organisation turque (ex-Futbolist), active sur Valorant, PUBG et d'autres titres; arrivée sur Rocket League selon saisons.",
+    "source": "https://liquipedia.net/valorant/FUT_Esports"
+  },
+  {
+    "slug": "team-falcons",
+    "name": "Team Falcons",
+    "country": "Arabie saoudite",
+    "founded": "2017",
+    "website": "https://www.falcons.sa/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/84/Team_Falcons_Logo.svg",
+    "bio": "Organisation saoudienne multi-jeux, très ambieuse, présente notamment sur Rocket League et CS2.",
+    "source": "https://en.wikipedia.org/wiki/Team_Falcons"
+  },
+  {
+    "slug": "nrg",
+    "name": "NRG",
+    "country": "États‑Unis",
+    "founded": "2015",
+    "website": "https://www.nrg.gg/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/86/NRG_Esports_logo.svg",
+    "bio": "Organisation américaine basée à Los Angeles, présente sur Rocket League, Valorant, Overwatch et plus.",
+    "source": "https://en.wikipedia.org/wiki/NRG_Esports"
+  }
+]
